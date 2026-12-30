@@ -1,0 +1,3 @@
+const {ipcRenderer}=require('electron');
+window.addEventListener('DOMContentLoaded',()=>{let active=false;document.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.target.setPointerCapture(e.pointerId);active=true;ipcRenderer.send('paw-pointer','down');});for(const [event,action] of [['pointermove','move'],['pointerup','up'],['pointercancel','cancel']])document.addEventListener(event,()=>{if(active)ipcRenderer.send('paw-pointer',action);if(action!=='move')active=false;});});
+ipcRenderer.on('count',(_e,n)=>{const a=document.getElementById('count');if(a){a.hidden=!n;a.textContent=n>99?'99+':String(n);}});
